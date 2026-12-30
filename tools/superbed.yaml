@@ -1,0 +1,46 @@
+identity:
+  name: upload_public_image
+  author: zkdfbb
+  label:
+    en_US: Upload public image
+    zh_Hans: 上传公开图片
+description:
+  human:
+    en_US: Upload one explicitly public image from a Dify file and return its ID and HTTPS URL.
+    zh_Hans: 上传一张明确允许公开的 Dify 图片并返回 ID 与 HTTPS 链接。
+  llm: Upload an image explicitly intended for public access. Never upload confidential or personal images. The workflow owner must enable public confirmation.
+parameters:
+  - name: image
+    type: file
+    required: true
+    label:
+      en_US: Image
+      zh_Hans: 图片
+    human_description:
+      en_US: Map a Dify image file; PNG, JPEG, GIF or WebP, up to 20 MiB.
+      zh_Hans: 选择 Dify 图片文件，支持 PNG、JPEG、GIF 或 WebP，最大 20 MiB。
+    llm_description: The Dify image file to upload, not an arbitrary URL.
+    form: llm
+  - name: confirm_public
+    type: boolean
+    default: false
+    required: true
+    label:
+      en_US: Confirm public image upload
+      zh_Hans: 确认公开图片上传
+    human_description:
+      en_US: Enable only if the image may be shared with anyone who has its public URL.
+      zh_Hans: 仅在允许任何拥有图片链接的人访问时启用。
+    form: form
+output_schema:
+  type: object
+  properties:
+    id:
+      type: string
+      description: Superbed image ID
+    url:
+      type: string
+      description: Public HTTPS image URL
+extra:
+  python:
+    source: tools/superbed.py

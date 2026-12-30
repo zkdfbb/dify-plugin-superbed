@@ -1,0 +1,26 @@
+identity:
+  author: zkdfbb
+  name: superbed
+  label:
+    en_US: Superbed Image Hosting
+    zh_Hans: 聚合图床
+  description:
+    en_US: Upload intentionally public images from Dify workflows to Superbed.
+    zh_Hans: 将明确用于公开展示的图片上传到聚合图床。
+  icon: icon.svg
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Superbed API key
+      zh_Hans: 聚合图床 API Key
+    help:
+      en_US: Use the API key from an API-enabled Superbed plan.
+      zh_Hans: 使用支持 API 的聚合图床套餐的密钥。
+    url: https://www.superbed.cc/help
+tools:
+  - tools/superbed.yaml
+extra:
+  python:
+    source: provider/superbed.py
