@@ -2,6 +2,8 @@ version: 0.1.0
 type: plugin
 author: zkdfbb
 name: superbed
+tags:
+  - image
 label:
   en_US: Superbed Image Hosting
   ja_JP: superbed
